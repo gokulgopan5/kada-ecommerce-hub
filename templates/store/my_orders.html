@@ -1,0 +1,60 @@
+
+{% extends 'store/base.html' %}
+
+{% block content %}
+<section class="my-orders-page">
+    <div class="my-orders-container">
+        <h1>My Orders</h1>
+        <p class="orders-subtitle">Your KADA purchase history</p>
+
+        {% for order in orders %}
+        <div class="order-card">
+            <div class="order-card-header">
+                <div>
+                    <h3>{{ order.order_number }}</h3>
+                    <p>{{ order.created_at|date:"d M Y" }}</p>
+                </div>
+                <span class="order-status">
+                    {{ order.get_order_status_display }}
+                </span>
+                {% if order.order_status == 'PENDING' or order.order_status == 'CONFIRMED' %}
+    <form method="POST" action="{% url 'cancel_order' order.id %}">
+        {% csrf_token %}
+        <button type="submit" class="cancel-order-btn">
+            CANCEL ORDER
+        </button>
+    </form>
+{% endif %}
+            </div>
+
+            <div class="order-items">
+                {% for item in order.items.all %}
+                <div class="order-item">
+                    <div>
+                        <strong>{{ item.product_name }}</strong>
+                        <p>
+                            {{ item.color_name }} · Size {{ item.size }}
+                            · Qty {{ item.quantity }}
+                        </p>
+                    </div>
+                    <span>₹{{ item.subtotal }}</span>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="order-card-footer">
+                <span>{{ order.get_payment_method_display }}</span>
+                <strong>Total: ₹{{ order.total_amount }}</strong>
+            </div>
+        </div>
+
+        {% empty %}
+        <div class="no-orders">
+            <h2>No orders yet</h2>
+            <p>Your KADA shopping journey starts here.</p>
+            <a href="{% url 'home' %}">CONTINUE SHOPPING</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

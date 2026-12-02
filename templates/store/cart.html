@@ -1,0 +1,194 @@
+
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Shopping Bag | KADA{% endblock %}
+
+{% block content %}
+
+<section class="cart-page">
+
+    <div class="cart-container">
+
+        <div class="cart-heading">
+            <p class="section-label">YOUR KADA SELECTION</p>
+            <h1>Shopping Bag</h1>
+            <p>Thoughtfully selected. Almost yours.</p>
+        </div>
+
+        {% if cart_items %}
+
+        <div class="cart-layout">
+
+            <!-- CART ITEMS -->
+            <div class="cart-items">
+
+                {% for item in cart_items %}
+
+                <div class="cart-item">
+
+                    <div class="cart-item-image">
+
+                        {% with product_image=item.variant.images.all|first %}
+                            {% if product_image %}
+                                <img
+                                    src="{{ product_image.image.url }}"
+                                    alt="{{ item.variant.product.name }}"
+                                >
+                            {% else %}
+                                <div class="cart-image-placeholder">
+                                    KADA
+                                </div>
+                            {% endif %}
+                        {% endwith %}
+
+                    </div>
+
+                    <div class="cart-item-details">
+
+                        <h2>{{ item.variant.product.name }}</h2>
+
+                        <p>Colour: {{ item.variant.color_name }}</p>
+
+                        {% if item.size %}
+                            <p>Size: {{ item.size }}</p>
+                        {% endif %}
+
+                        <!-- QUANTITY CONTROLS -->
+                        <div class="cart-quantity-section">
+
+                            <span class="quantity-label">Quantity</span>
+
+                            <div class="quantity-controls">
+
+                                <!-- DECREASE QUANTITY -->
+                                <form method="POST"
+                                      action="{% url 'update_cart_quantity' item.id %}">
+                                    {% csrf_token %}
+
+                                    <input
+                                        type="hidden"
+                                        name="quantity"
+                                        value="{{ item.quantity|add:'-1' }}"
+                                    >
+
+                                    <button type="submit" class="quantity-button">
+                                        −
+                                    </button>
+                                </form>
+
+                                <span class="quantity-value">{{ item.quantity }}</span>
+
+                                <!-- INCREASE QUANTITY -->
+                                <form method="POST"
+                                      action="{% url 'update_cart_quantity' item.id %}">
+                                    {% csrf_token %}
+
+                                    <input
+                                        type="hidden"
+                                        name="quantity"
+                                        value="{{ item.quantity|add:'1' }}"
+                                    >
+
+                                    <button type="submit" class="quantity-button">
+                                        +
+                                    </button>
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                        <p class="cart-item-price">
+                            ₹{{ item.price_at_add|floatformat:2 }}
+                        </p>
+
+                        <p class="cart-item-subtotal">
+                            Subtotal: ₹{{ item.subtotal|floatformat:2 }}
+                        </p>
+
+                        <!-- REMOVE ITEM -->
+                        <form
+                            method="POST"
+                            action="{% url 'remove_from_cart' item.id %}">
+
+                            {% csrf_token %}
+
+                            <button
+                                type="submit"
+                                class="remove-item-button">
+
+                                REMOVE
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- ORDER SUMMARY -->
+            <aside class="cart-summary">
+
+                <h2>Order Summary</h2>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>₹{{ cart_total|floatformat:2 }}</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span>Complimentary</span>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span>₹{{ cart_total|floatformat:2 }}</span>
+                </div>
+
+                <!-- CHECKOUT BUTTON -->
+                <a href="{% url 'checkout' %}" class="checkout-button">
+                    PROCEED TO CHECKOUT
+                </a>
+
+                <a href="{% url 'home' %}" class="continue-shopping">
+                    CONTINUE SHOPPING
+                </a>
+
+            </aside>
+
+        </div>
+
+        {% else %}
+
+        <!-- EMPTY BAG -->
+        <div class="empty-cart">
+
+            <h2>Your bag is waiting.</h2>
+
+            <p>
+                Discover timeless pieces designed to become
+                part of your everyday elegance.
+            </p>
+
+            <a href="{% url 'home' %}" class="continue-shopping-button">
+                EXPLORE COLLECTION
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

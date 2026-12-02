@@ -1,0 +1,173 @@
+
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} | KADA{% endblock %}
+
+{% block content %}
+
+<section class="product-detail-page">
+    <div class="product-detail-container">
+
+        <!-- PRODUCT IMAGE GALLERY -->
+        <div class="product-gallery">
+
+            <div class="product-main-image">
+                <img id="main-product-image" src="" alt="{{ product.name }}">
+            </div>
+
+            <div class="product-thumbnail-list" id="thumbnail-list">
+            </div>
+
+            <!-- HIDDEN VARIANT DATA -->
+            <div id="variant-image-data" hidden>
+
+                {% for variant in variants %}
+
+                    <div class="variant-data"
+                         data-id="{{ variant.id }}"
+                         data-name="{{ variant.color_name }}"
+                         data-stock="{{ variant.stock_quantity }}">
+
+                        <!-- SIZE AND STOCK DATA -->
+                        {% for size in variant.sizes.all %}
+                            <div class="size-data"
+                                 data-size="{{ size.size }}"
+                                 data-stock="{{ size.stock_quantity }}">
+                            </div>
+                        {% endfor %}
+
+                        <!-- PRODUCT IMAGE DATA -->
+                        {% for image in variant.images.all %}
+                            <div class="image-data"
+                                 data-url="{{ image.image.url }}"
+                                 data-primary="{{ image.is_primary|yesno:'true,false' }}">
+                            </div>
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <!-- PRODUCT INFORMATION -->
+        <div class="product-detail-info">
+
+            <p class="section-label">THE KADA COLLECTION</p>
+
+            <h1>{{ product.name }}</h1>
+
+            <div id="product-category"
+                 data-category="{{ product.category.name|lower }}"
+                 hidden>
+            </div>
+
+            <p class="detail-price">
+                ₹{{ product.price|floatformat:2 }}
+            </p>
+
+            <div class="detail-divider"></div>
+
+            <p class="detail-description">
+                {{ product.description }}
+            </p>
+
+            <!-- COLOUR SELECTION -->
+            <div class="variant-section">
+
+                <p class="variant-label">SELECT COLOUR</p>
+
+                <div class="variant-options">
+
+                    {% for variant in variants %}
+
+                        <button
+                            type="button"
+                            class="colour-option"
+                            style="--variant-colour: {{ variant.color_code }};"
+                            data-variant="{{ variant.id }}"
+                            data-name="{{ variant.color_name }}"
+                            aria-label="{{ variant.color_name }}">
+                        </button>
+
+                    {% empty %}
+
+                        <p>No colours available yet.</p>
+
+                    {% endfor %}
+
+                </div>
+
+                <p id="selected-colour">Choose your colour</p>
+
+            </div>
+
+            <!-- SIZE SELECTION -->
+            <div class="variant-section">
+
+                <p class="variant-label">SELECT SIZE</p>
+
+                <div class="size-options" id="size-options">
+
+                    <p class="size-placeholder">
+                        Select a colour to view available sizes.
+                    </p>
+
+                </div>
+
+                <p id="selected-size">
+                    Choose your size
+                </p>
+
+            </div>
+
+            <div class="detail-divider"></div>
+
+            <!-- STOCK AVAILABILITY -->
+            <p id="variant-stock" class="detail-stock">
+                Select a colour and size to see availability.
+            </p>
+
+            <!-- ADD TO BAG FORM -->
+            <form
+                method="POST"
+                action="{% url 'add_to_cart' product.id %}"
+                id="add-to-bag-form">
+
+                {% csrf_token %}
+
+                <input
+                    type="hidden"
+                    name="variant_id"
+                    id="selected-variant-id">
+
+                <input
+                    type="hidden"
+                    name="size"
+                    id="selected-size-value">
+
+                <button
+                    type="submit"
+                    class="add-to-bag-button"
+                    id="add-to-bag-button"
+                    disabled>
+
+                    ADD TO BAG
+
+                </button>
+
+            </form>
+
+            <p class="detail-note">
+                Thoughtfully designed. Timelessly worn.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,317 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}KADA | Timeless Elegance{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" type="image/png" href="{% static 'images/kada-favicon.png' %}">
+    <style>
+        /* PREMIUM KADA HEADER */
+
+        .announcement-bar {
+            background: #29251F !important;
+            color: #E5D3B7 !important;
+            padding: 11px 15px !important;
+            text-align: center;
+            font-size: 10px;
+            letter-spacing: 3px;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .main-header {
+            background: #F8F6F0 !important;
+            border-bottom: 1px solid #E7E0D4;
+            position: relative;
+            z-index: 20;
+        }
+
+        .header-container {
+            max-width: 1600px;
+            min-height: 105px;
+            margin: auto;
+            padding: 20px 5%;
+            display: grid !important;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-left,
+        .nav-right {
+            display: flex !important;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-left a,
+        .nav-right a {
+            color: #39342D !important;
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 10px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-left a:hover,
+        .nav-right a:hover {
+            color: #B49A78 !important;
+        }
+
+        .brand-logo {
+            font-family: 'Cormorant Garamond', serif !important;
+            font-size: 48px !important;
+            font-weight: 500;
+            letter-spacing: 9px;
+            color: #28241F !important;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .nav-right {
+            justify-content: flex-end;
+            gap: 20px;
+        }
+
+        /* SEARCH */
+
+        .header-search-form {
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #B9A88E;
+            padding: 5px 0;
+            gap: 7px;
+        }
+
+        .header-search-form input {
+            width: 125px;
+            border: none !important;
+            outline: none;
+            background: transparent !important;
+            padding: 7px 3px;
+            color: #39342D;
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+        }
+
+        .header-search-form input::placeholder {
+            color: #918779;
+        }
+
+        .header-search-form button {
+            border: none !important;
+            background: transparent !important;
+            color: #8F7656 !important;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 7px 3px;
+        }
+
+        .header-search-form button:hover {
+            color: #29251F !important;
+        }
+
+        /* LOGOUT */
+
+        .nav-right form {
+            margin: 0;
+        }
+
+        .nav-right form button {
+            background: transparent;
+            border: none;
+            color: #39342D;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 10px;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            padding: 5px 0;
+        }
+
+        .nav-right form button:hover {
+            color: #B49A78;
+        }
+
+        /* SHOPPING BAG */
+
+        .nav-right .bag-link {
+            border: 1px solid #B49A78;
+            padding: 11px 15px;
+            color: #39342D !important;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .nav-right .bag-link:hover {
+            background: #29251F;
+            color: #F8F6F0 !important;
+            border-color: #29251F;
+        }
+
+        /* RESPONSIVE HEADER */
+
+        @media (max-width: 1050px) {
+            .header-container {
+                grid-template-columns: 1fr auto;
+                gap: 15px;
+            }
+
+            .brand-logo {
+                grid-column: 1 / -1;
+                grid-row: 1;
+            }
+
+            .nav-left {
+                grid-column: 1;
+                grid-row: 2;
+            }
+
+            .nav-right {
+                grid-column: 2;
+                grid-row: 2;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .header-container {
+                display: flex !important;
+                flex-direction: column;
+                gap: 18px;
+                padding: 18px 15px;
+            }
+
+            .brand-logo {
+                font-size: 42px !important;
+            }
+
+            .nav-left,
+            .nav-right {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 13px;
+            }
+
+            .nav-left a,
+            .nav-right a {
+                font-size: 9px;
+            }
+
+            .header-search-form input {
+                width: 115px;
+            }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <div class="announcement-bar">
+        Complimentary Shipping on All Orders
+    </div>
+
+    <header class="main-header">
+
+        <div class="header-container">
+
+            <nav class="nav-left">
+                <a href="{% url 'home' %}#our-collections">Collections</a>
+                <a href="{% url 'home' %}#about">About</a>
+            </nav>
+
+            <a href="{% url 'home' %}" class="brand-logo">KADA</a>
+
+            <div class="nav-right">
+
+                <form method="GET" action="/" class="header-search-form">
+                    <input
+                        type="search"
+                        name="q"
+                        placeholder="Search products..."
+                        aria-label="Search products"
+                    >
+                    <button type="submit">Search</button>
+                </form>
+
+                {% if user.is_authenticated %}
+
+                    <a href="{% url 'my_orders' %}">My Orders</a>
+
+                    <a href="{% url 'my_account' %}">My Account</a>
+
+                    <form method="POST" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit">Logout</button>
+                    </form>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}">Login</a>
+                    <a href="{% url 'register' %}">Create Account</a>
+
+                {% endif %}
+
+                <a href="/cart/" class="bag-link">
+                    Bag ({{ cart_item_count|default:0 }})
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    {% if messages %}
+        <div class="message-container">
+            {% for message in messages %}
+                <div class="site-message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="main-footer">
+
+        <div class="footer-brand">KADA</div>
+
+        <p>Elegance in every detail.</p>
+
+        <div class="footer-bottom">
+            © 2026 KADA. All rights reserved.
+        </div>
+
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

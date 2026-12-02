@@ -1,0 +1,57 @@
+
+{% extends 'store/base.html' %}
+
+{% block title %}
+{{ category.name }} | KADA
+{% endblock %}
+
+{% block content %}
+
+<section class="new-arrivals">
+
+    <div class="arrivals-heading">
+        <p class="section-label">EXPLORE KADA</p>
+        <h2>{{ category.name }}</h2>
+        <p>{{ category.description }}</p>
+    </div>
+
+    <div class="product-grid">
+
+        {% for product in products %}
+
+            <a href="{% url 'product_detail' product.id %}" class="product-card">
+
+                <div class="product-image">
+
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                        <div class="image-placeholder">
+                            Image Coming Soon
+                        </div>
+                    {% endif %}
+
+                </div>
+
+                <div class="product-info">
+                    <h3>{{ product.name }}</h3>
+                    <p class="product-price">
+                        ₹{{ product.price|floatformat:2 }}
+                    </p>
+                </div>
+
+            </a>
+
+        {% empty %}
+
+            <p class="empty-products">
+                New products are coming soon.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

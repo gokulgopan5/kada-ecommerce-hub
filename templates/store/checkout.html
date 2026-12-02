@@ -1,0 +1,163 @@
+
+{% extends 'store/base.html' %}
+
+{% block title %}Checkout | KADA{% endblock %}
+
+{% block content %}
+
+<section class="checkout-page">
+
+    <div class="checkout-container">
+
+        <div class="checkout-heading">
+            <p class="section-label">YOUR KADA SELECTION</p>
+            <h1>Complete Your Order</h1>
+            <p>One final step towards timeless elegance.</p>
+        </div>
+
+        <div class="checkout-layout">
+
+            <!-- CUSTOMER CHECKOUT FORM -->
+            <form method="POST" class="checkout-form">
+
+                {% csrf_token %}
+
+                <h2>Contact Details</h2>
+
+                <input
+                    type="text"
+                    name="customer_name"
+                    placeholder="Full Name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Email Address"
+                    required
+                >
+
+                <input
+                    type="tel"
+                    name="phone"
+                    placeholder="Phone Number"
+                    required
+                >
+
+                <h2>Delivery Address</h2>
+
+                <input
+                    type="text"
+                    name="address_line_1"
+                    placeholder="Address Line 1"
+                    required
+                >
+
+                <input
+                    type="text"
+                    name="address_line_2"
+                    placeholder="Address Line 2"
+                >
+
+                <input
+                    type="text"
+                    name="city"
+                    placeholder="City"
+                    required
+                >
+
+                <input
+                    type="text"
+                    name="state"
+                    placeholder="State"
+                    required
+                >
+
+                <input
+                    type="text"
+                    name="postal_code"
+                    placeholder="6-digit PIN Code"
+                    maxlength="6"
+                    pattern="[0-9]{6}"
+                    required
+                >
+
+                <input
+                    type="text"
+                    name="landmark"
+                    placeholder="Landmark (Optional)"
+                >
+
+                <h2>Payment Method</h2>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="payment_method"
+                        value="COD"
+                        checked
+                    >
+                    Cash on Delivery
+                </label>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="payment_method"
+                        value="ONLINE"
+                    >
+                    Online Payment
+                </label>
+
+                <button type="submit" class="checkout-submit">
+                    PLACE ORDER
+                </button>
+
+            </form>
+
+            <!-- ORDER SUMMARY -->
+            <aside class="checkout-summary">
+
+                <h2>Order Summary</h2>
+
+                {% for item in cart_items %}
+
+                    <p>
+                        <span>
+                            {{ item.variant.product.name }}
+                            × {{ item.quantity }}
+                        </span>
+
+                        <span>
+                            ₹{{ item.subtotal|floatformat:2 }}
+                        </span>
+                    </p>
+
+                    {% if item.size %}
+                        <small>Size: {{ item.size }}</small>
+                    {% endif %}
+
+                {% endfor %}
+
+                <p>
+                    <span>Shipping</span>
+                    <span>Complimentary</span>
+                </p>
+
+                <div class="checkout-total">
+                    <p>
+                        <span>Total</span>
+                        <span>₹{{ cart_total|floatformat:2 }}</span>
+                    </p>
+                </div>
+
+            </aside>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

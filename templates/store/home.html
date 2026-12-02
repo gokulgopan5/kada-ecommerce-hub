@@ -1,0 +1,239 @@
+
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}KADA | Timeless Elegance{% endblock %}
+
+{% block extra_css %}
+<style>
+    .search-results-section {
+        padding: 65px 8%;
+        background: #F6F3EC;
+        scroll-margin-top: 30px;
+    }
+
+    .search-results-heading {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .search-results-heading h2 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 38px;
+        margin: 10px 0;
+        color: #24231F;
+    }
+
+    .search-results-heading p {
+        color: #77736C;
+    }
+
+    .search-products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 25px;
+    }
+
+    .search-product-card {
+        text-decoration: none;
+        color: #24231F;
+        display: block;
+    }
+
+    .search-product-card img,
+    .search-product-placeholder {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+        background: #EAE5DA;
+    }
+
+    .search-product-placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #77736C;
+    }
+
+    .search-product-card h3 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 23px;
+        margin: 12px 0 5px;
+    }
+
+    .search-product-card p {
+        color: #77736C;
+        margin: 5px 0;
+    }
+
+    .search-empty-message {
+        text-align: center;
+        padding: 35px 10px;
+        color: #77736C;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-content">
+
+        <p class="hero-subtitle">THE ART OF REFINED LIVING</p>
+
+        <h1>Elegance That<br>Speaks For Itself.</h1>
+
+        <p class="hero-description">
+            Discover a thoughtfully curated collection
+            designed for timeless beauty and everyday luxury.
+        </p>
+
+        <a href="#our-collections" class="hero-button">
+            EXPLORE COLLECTION
+        </a>
+
+    </div>
+</section>
+
+<!-- INTRODUCTION / ABOUT SECTION -->
+<section class="intro-section" id="about">
+
+    <p class="section-label">THE KADA EXPERIENCE</p>
+
+    <h2>Less, But Better.</h2>
+
+    <p>
+        At KADA, we believe true luxury lives in the details.
+        Every piece is thoughtfully selected to bring
+        simplicity, quality and timeless elegance together.
+    </p>
+
+</section>
+
+<!-- SEARCH RESULTS SECTION -->
+{% if search_query %}
+
+<section class="search-results-section" id="search-results">
+
+    <div class="search-results-heading">
+        <p class="section-label">SEARCH RESULTS</p>
+
+        <h2>Results for "{{ search_query }}"</h2>
+
+        <p>
+            {% if products %}
+                {{ products|length }} product(s) found
+            {% else %}
+                No matching products found
+            {% endif %}
+        </p>
+    </div>
+
+    {% if products %}
+
+        <div class="search-products-grid">
+
+            {% for product in products %}
+
+                <a href="{% url 'product_detail' product.id %}"
+                   class="search-product-card">
+
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}"
+                             alt="{{ product.name }}">
+                    {% else %}
+                        <div class="search-product-placeholder">
+                            {{ product.name }}
+                        </div>
+                    {% endif %}
+
+                    <h3>{{ product.name }}</h3>
+
+                    <p>{{ product.category.name }}</p>
+
+                    <p>₹{{ product.price }}</p>
+
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="search-empty-message">
+            <h3>No products found.</h3>
+            <p>Try searching with another product name or category.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endif %}
+
+<!-- COLLECTIONS SECTION -->
+<section class="collections-section" id="our-collections">
+
+    <div class="collections-heading">
+        <p class="section-label">EXPLORE KADA</p>
+        <h2>Our Collections</h2>
+        <p>Discover something timeless.</p>
+    </div>
+
+    <div class="collections-grid">
+
+        {% for category in categories %}
+
+            <a href="{% url 'category_detail' category.id %}"
+               class="collection-card">
+
+                {% if category.image %}
+
+                    <img src="{{ category.image.url }}"
+                         alt="{{ category.name }}">
+
+                {% else %}
+
+                    <div class="collection-placeholder">
+                        {{ category.name }}
+                    </div>
+
+                {% endif %}
+
+                <div class="collection-info">
+                    <h3>{{ category.name }}</h3>
+                    <span>EXPLORE COLLECTION</span>
+                </div>
+
+            </a>
+
+        {% empty %}
+
+            <p>No collections available yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+{% if search_query %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const results = document.getElementById('search-results');
+
+        if (results) {
+            results.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+</script>
+{% endif %}
+{% endblock %}

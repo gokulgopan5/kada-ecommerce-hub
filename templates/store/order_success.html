@@ -1,0 +1,38 @@
+
+{% extends 'store/base.html' %}
+
+{% block title %}Order Confirmed | KADA{% endblock %}
+
+{% block content %}
+
+<section class="cart-page">
+    <div class="cart-container" style="text-align: center; padding: 60px 20px;">
+
+        <h1>Thank You for Your Order!</h1>
+
+        <p>Your order has been placed successfully.</p>
+
+        <h2>Order Details</h2>
+
+        <p>
+            Order Number:
+            <strong>{{ order.order_number }}</strong>
+        </p>
+
+        <p>
+            Total Amount:
+            <strong>₹{{ order.total_amount }}</strong>
+        </p>
+
+        <p>Payment Method: Cash on Delivery</p>
+
+        <p>Payment Status: Pending</p>
+
+        <a href="{% url 'home' %}" class="continue-shopping">
+            CONTINUE SHOPPING
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}
